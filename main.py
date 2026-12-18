@@ -17,6 +17,12 @@ Candidates, each read aloud in one breath to test the brief:
    typed asdf into a form to skip it; demanding delivery to asdf
    turns a lazy keystroke into a place the reporter now insists
    exists. The guilt is unmistakable and the line is one breath.
+
+Revision pass: I considered capitalising the second "asdf" to
+make it look like a town, but the lowercase is funnier - the
+reporter has not even granted the place a capital letter, yet
+still expects a delivery van to find it. Kept verbatim, with a
+trim guard added to the checks below.
 """
 
 import os
@@ -29,6 +35,7 @@ LINE = (
 
 
 def main() -> None:
+    assert LINE.strip() == LINE, "no surrounding whitespace"
     assert "\n" not in LINE
     assert LINE.endswith(".")
     assert 1 <= len(LINE) <= 200, f"{len(LINE)} chars outside the gate"
